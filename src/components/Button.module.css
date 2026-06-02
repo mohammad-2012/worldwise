@@ -1,0 +1,124 @@
+.btn {
+  color: inherit;
+  text-transform: uppercase;
+  padding: 1rem 1.5rem;
+  font-family: inherit;
+  font-size: 1.6rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex: 1;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0) scale(1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.3s,
+    height 0.3s;
+}
+
+.btn:hover::after {
+  width: 200px;
+  height: 200px;
+}
+
+.btn:active::after {
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.5);
+  transition:
+    width 0.1s,
+    height 0.1s;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--color-brand--2), #ffb347);
+  color: var(--color-dark--1);
+  border: none;
+  box-shadow: 0 8px 20px rgba(255, 201, 71, 0.3);
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #ffb347, var(--color-brand--2));
+  box-shadow: 0 12px 28px rgba(255, 201, 71, 0.4);
+}
+
+.back {
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(5px);
+}
+
+.back:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.position {
+  font-weight: 700;
+  position: absolute;
+  z-index: 1000;
+  font-size: 1.4rem;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    135deg,
+    var(--color-brand--2),
+    color-mix(in srgb, var(--color-brand--2) 85%, black)
+  );
+  color: var(--color-dark--1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  animation: float 3s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+.position:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-brand--2) 90%, white),
+    var(--color-brand--2)
+  );
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
